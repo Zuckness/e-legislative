@@ -33,6 +33,27 @@
         .status-badge {
             font-size: 0.75rem;
         }
+        .dashboard-card {
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            cursor: pointer;
+        }
+        .dashboard-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+        .dashboard-card .card-body {
+            position: relative;
+        }
+        .dashboard-card:hover .card-body::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(255,255,255,0.1);
+            pointer-events: none;
+        }
     </style>
 
     @stack('styles')
@@ -155,6 +176,27 @@
 
     <!-- Bootstrap JS -->
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    
+    <script>
+        // Add click feedback animation for dashboard cards
+        document.addEventListener('DOMContentLoaded', function() {
+            const dashboardCards = document.querySelectorAll('.dashboard-card');
+            
+            dashboardCards.forEach(card => {
+                card.addEventListener('mousedown', function() {
+                    this.style.transform = 'translateY(-1px) scale(0.98)';
+                });
+                
+                card.addEventListener('mouseup', function() {
+                    this.style.transform = 'translateY(-3px) scale(1)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = '';
+                });
+            });
+        });
+    </script>
     
     @stack('scripts')
 </body>

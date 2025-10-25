@@ -67,64 +67,144 @@
 <!-- Statistics Cards -->
 <div class="row mb-4">
     <div class="col-md-3">
-        <div class="card bg-primary text-white">
-            <div class="card-body">
-                <div class="d-flex align-items-center">
-                    <div class="flex-grow-1">
-                        <h5 class="card-title mb-0">Total Resolutions</h5>
-                        <p class="card-text h4 mb-0">{{ $resolutions->total() }}</p>
-                    </div>
-                    <div class="flex-shrink-0">
-                        <i class="bi bi-file-earmark-text" style="font-size: 2rem;"></i>
+        <a href="{{ route('resolutions.index') }}" class="text-decoration-none">
+            <div class="card bg-primary text-white dashboard-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-0">Total Resolutions</h5>
+                            <p class="card-text h4 mb-0">{{ $resolutions->total() }}</p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-file-earmark-text" style="font-size: 2rem;"></i>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md-3">
-        <div class="card bg-warning text-white">
-            <div class="card-body">
-                <div class="d-flex align-items-center">
-                    <div class="flex-grow-1">
-                        <h5 class="card-title mb-0">Draft</h5>
-                        <p class="card-text h4 mb-0">{{ \App\Models\Resolution::byStatus('draft')->count() }}</p>
-                    </div>
-                    <div class="flex-shrink-0">
-                        <i class="bi bi-pencil" style="font-size: 2rem;"></i>
+        <a href="{{ route('resolutions.index', ['status' => 'draft']) }}" class="text-decoration-none">
+            <div class="card bg-warning text-white dashboard-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-0">Draft</h5>
+                            <p class="card-text h4 mb-0">{{ \App\Models\Resolution::byStatus('draft')->count() }}</p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-pencil" style="font-size: 2rem;"></i>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md-3">
-        <div class="card bg-info text-white">
-            <div class="card-body">
-                <div class="d-flex align-items-center">
-                    <div class="flex-grow-1">
-                        <h5 class="card-title mb-0">Filed</h5>
-                        <p class="card-text h4 mb-0">{{ \App\Models\Resolution::byStatus('filed')->count() }}</p>
-                    </div>
-                    <div class="flex-shrink-0">
-                        <i class="bi bi-file-earmark-arrow-up" style="font-size: 2rem;"></i>
+        <a href="{{ route('resolutions.index', ['status' => 'filed']) }}" class="text-decoration-none">
+            <div class="card bg-info text-white dashboard-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-0">Filed</h5>
+                            <p class="card-text h4 mb-0">{{ \App\Models\Resolution::byStatus('filed')->count() }}</p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-file-earmark-arrow-up" style="font-size: 2rem;"></i>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </a>
     </div>
     <div class="col-md-3">
-        <div class="card bg-success text-white">
-            <div class="card-body">
-                <div class="d-flex align-items-center">
-                    <div class="flex-grow-1">
-                        <h5 class="card-title mb-0">Approved</h5>
-                        <p class="card-text h4 mb-0">{{ \App\Models\Resolution::byStatus('approved')->count() }}</p>
-                    </div>
-                    <div class="flex-shrink-0">
-                        <i class="bi bi-check-circle" style="font-size: 2rem;"></i>
+        <a href="{{ route('resolutions.index', ['status' => 'approved']) }}" class="text-decoration-none">
+            <div class="card bg-success text-white dashboard-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-0">Approved</h5>
+                            <p class="card-text h4 mb-0">{{ \App\Models\Resolution::byStatus('approved')->count() }}</p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-check-circle" style="font-size: 2rem;"></i>
+                        </div>
                     </div>
                 </div>
             </div>
-        </div>
+        </a>
+    </div>
+</div>
+
+<!-- Additional Status Cards -->
+<div class="row mb-4">
+    <div class="col-md-3">
+        <a href="{{ route('resolutions.index', ['status' => 'rejected']) }}" class="text-decoration-none">
+            <div class="card bg-danger text-white dashboard-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-0">Rejected</h5>
+                            <p class="card-text h4 mb-0">{{ \App\Models\Resolution::byStatus('rejected')->count() }}</p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-x-circle" style="font-size: 2rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ route('resolutions.index', ['status' => 'archived']) }}" class="text-decoration-none">
+            <div class="card bg-secondary text-white dashboard-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-0">Archived</h5>
+                            <p class="card-text h4 mb-0">{{ \App\Models\Resolution::byStatus('archived')->count() }}</p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-archive" style="font-size: 2rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ route('categories.index') }}" class="text-decoration-none">
+            <div class="card bg-dark text-white dashboard-card">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-0">Categories</h5>
+                            <p class="card-text h4 mb-0">{{ \App\Models\Category::where('is_active', true)->count() }}</p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-tags" style="font-size: 2rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
+    </div>
+    <div class="col-md-3">
+        <a href="{{ route('resolutions.create') }}" class="text-decoration-none">
+            <div class="card bg-primary text-white dashboard-card" style="background: linear-gradient(135deg, #007bff 0%, #0056b3 100%) !important;">
+                <div class="card-body">
+                    <div class="d-flex align-items-center">
+                        <div class="flex-grow-1">
+                            <h5 class="card-title mb-0">New Resolution</h5>
+                            <p class="card-text mb-0">Click to create</p>
+                        </div>
+                        <div class="flex-shrink-0">
+                            <i class="bi bi-plus-circle" style="font-size: 2rem;"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </a>
     </div>
 </div>
 
