@@ -5,7 +5,8 @@ A comprehensive web-based system for managing Sangguniang Bayan resolutions and 
 ![Laravel](https://img.shields.io/badge/Laravel-12.x-red.svg)
 ![PHP](https://img.shields.io/badge/PHP-8.2+-blue.svg)
 ![MySQL](https://img.shields.io/badge/MySQL-5.7+-orange.svg)
-![License](https://img.shields.io/badge/License-MIT-green.svg)
+![Private](https://img.shields.io/badge/Repository-Private-red.svg)
+![Government](https://img.shields.io/badge/Use%20Case-Government-blue.svg)
 
 ## 📋 Features
 
@@ -104,11 +105,19 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for detailed server setup instructions.
 
 ## 🤝 Contributing
 
-1. Fork the repository
+**Note:** This is a private repository for government use.
+
+### For Team Members:
+1. Clone the repository (`git clone https://github.com/username/electronic-legislative-system.git`)
 2. Create a feature branch (`git checkout -b feature/amazing-feature`)
 3. Commit your changes (`git commit -m 'Add some amazing feature'`)
 4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+5. Open a Pull Request for code review
+
+### Access Control:
+- Repository access is restricted to authorized team members only
+- Contact the repository owner for access requests
+- Follow your organization's security protocols
 
 ## 📄 License
 
